@@ -133,7 +133,13 @@ async function initialize() {
 
         authButtons.forEach(item => { item.disabled = true; });
         const { data: authData, error: authError } = action === "sign-up"
-            ? await client.auth.signUp({ email, password })
+            ? await client.auth.signUp({
+                email,
+                password,
+                options: {
+                    emailRedirectTo: new URL("account.html", window.location.href).toString()
+                }
+            })
             : await client.auth.signInWithPassword({ email, password });
         authButtons.forEach(item => { item.disabled = false; });
 
