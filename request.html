@@ -25,7 +25,7 @@
 
     <main>
         <h1>Request a quote</h1>
-        <p>Tell us what you need and we’ll follow up to discuss your build.</p>
+        <p>Choose your equipment and specifications. Add anything else you want in the details field and we’ll follow up to discuss your build.</p>
         <p>Submitting opens an email draft in your email app. Replace <code>you@example.com</code> with your business email before publishing.</p>
 
         <form class="request-form" action="mailto:you@example.com?subject=Custom%20equipment%20quote%20request" method="post" enctype="text/plain">
@@ -38,13 +38,32 @@
             <label for="equipment">Equipment type</label>
             <select id="equipment" name="Equipment type" required>
                 <option value="">Choose one</option>
-                <option>Powerlifting equipment</option>
-                <option>Strongman equipment</option>
-                <option>Other custom build</option>
+                <option value="Powerlifting">Powerlifting</option>
+                <option value="Strongman">Strongman</option>
+                <option value="Custom build">Custom build</option>
+                <option value="General equipment">General equipment</option>
             </select>
 
-            <label for="details">What would you like built?</label>
-            <textarea id="details" name="Build details" rows="6" placeholder="Include dimensions, intended use, quantity, or other important details." required></textarea>
+            <label for="item">Equipment or machine</label>
+            <input id="item" name="Equipment or machine" type="text" placeholder="For example, grip machine">
+
+            <label for="dimensions">Dimensions</label>
+            <input id="dimensions" name="Dimensions" type="text" placeholder="Desired height, width, length, or range">
+
+            <label for="material">Material</label>
+            <input id="material" name="Material" type="text" placeholder="Any preferred material or tubing size">
+
+            <label for="finish">Finish and color</label>
+            <input id="finish" name="Finish and color" type="text" placeholder="For example, bare steel or powder coat">
+
+            <label for="attachments">Attachments or features</label>
+            <input id="attachments" name="Attachments or features" type="text" placeholder="Handles, pads, adjustment points, or other features">
+
+            <label for="quantity">Quantity</label>
+            <input id="quantity" name="Quantity" type="number" min="1" value="1">
+
+            <label for="details">Anything else you want customized?</label>
+            <textarea id="details" name="Build details" rows="6" placeholder="Describe the intended use and any details, preferences, or special requirements." required></textarea>
 
             <button class="button" type="submit">Prepare quote request</button>
         </form>
@@ -57,5 +76,19 @@
     <footer>
         <p>© 2026 Oxide Equipment</p>
     </footer>
+    <script>
+        const quoteParams = new URLSearchParams(window.location.search);
+        const equipmentType = quoteParams.get("type");
+        const equipmentItem = quoteParams.get("item");
+        const equipmentSelect = document.getElementById("equipment");
+        const equipmentInput = document.getElementById("item");
+
+        if (equipmentType && Array.from(equipmentSelect.options).some(option => option.value === equipmentType)) {
+            equipmentSelect.value = equipmentType;
+        }
+        if (equipmentItem) {
+            equipmentInput.value = equipmentItem;
+        }
+    </script>
 </body>
 </html>

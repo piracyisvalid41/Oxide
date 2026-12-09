@@ -45,6 +45,14 @@ a:visited {
     margin: 0;
 }
 
+.image-grid figure > p {
+    margin-bottom: 0;
+}
+
+.category-intro {
+    margin-bottom: 24px;
+}
+
 .image-placeholder {
     display: grid;
     min-height: 160px;
