@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Create an Oxide Equipment account and save your equipment-fit measurements.">
+    <title>Account & Measurements | Oxide Equipment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a class="brand" href="index.html" aria-label="Oxide Equipment home">OXIDE</a>
+        <nav aria-label="Main navigation">
+            <a href="index.html#equipment">Equipment</a>
+            <span aria-hidden="true"> | </span>
+            <a href="builds.html">Build examples</a>
+            <span aria-hidden="true"> | </span>
+            <a href="request.html">Request a quote</a>
+            <span aria-hidden="true"> | </span>
+            <a href="account.html" aria-current="page">Account</a>
+            <span aria-hidden="true"> | </span>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <h1>Your account</h1>
+        <p>Create an account or sign in to save and edit your measurements. Measurement fields are optional; only enter what you want to save.</p>
+
+        <p id="account-status" class="account-status" role="status" aria-live="polite"></p>
+        <p id="config-notice" hidden>Account sign-in needs to be configured. Follow the setup steps in <code>ACCOUNT_SETUP.md</code>.</p>
+
+        <section id="auth-section" class="account-panel" aria-labelledby="auth-heading" hidden>
+            <h2 id="auth-heading">Sign in or create an account</h2>
+            <form id="auth-form">
+                <label for="auth-email">Email</label>
+                <input id="auth-email" name="email" type="email" autocomplete="email" required>
+
+                <label for="auth-password">Password</label>
+                <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+
+                <div class="account-actions">
+                    <button class="button" type="submit" data-auth-action="sign-in">Sign in</button>
+                    <button class="button" type="submit" data-auth-action="sign-up">Create account</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="profile-section" class="account-panel" aria-labelledby="profile-heading" hidden>
+            <h2 id="profile-heading">Saved measurements</h2>
+            <p id="signed-in-email"></p>
+            <form id="profile-form" class="request-form">
+                <label for="unit">Measurement units</label>
+                <select id="unit" name="unit">
+                    <option value="in">Inches</option>
+                    <option value="cm">Centimeters</option>
+                </select>
+
+                <div class="measurement-grid">
+                    <div>
+                        <label for="height">Height</label>
+                        <input id="height" name="height" type="number" min="0.1" step="0.1" inputmode="decimal" data-length>
+                    </div>
+                    <div>
+                        <label for="wingspan">Wingspan</label>
+                        <input id="wingspan" name="wingspan" type="number" min="0.1" step="0.1" inputmode="decimal" data-length>
+                    </div>
+                    <div>
+                        <label for="arm-length">Arm length</label>
+                        <input id="arm-length" name="arm_length" type="number" min="0.1" step="0.1" inputmode="decimal" data-length>
+                    </div>
+                    <div>
+                        <label for="forearm-length">Forearm length</label>
+                        <input id="forearm-length" name="forearm_length" type="number" min="0.1" step="0.1" inputmode="decimal" data-length>
+                    </div>
+                    <div>
+                        <label for="shoulder-width">Shoulder width</label>
+                        <input id="shoulder-width" name="shoulder_width" type="number" min="0.1" step="0.1" inputmode="decimal" data-length>
+                    </div>
+                    <div>
+                        <label for="torso-length">Torso length</label>
+                        <input id="torso-length" name="torso_length" type="number" min="0.1" step="0.1" inputmode="decimal" data-length>
+                    </div>
+                    <div>
+                        <label for="inseam">Inseam</label>
+                        <input id="inseam" name="inseam" type="number" min="0.1" step="0.1" inputmode="decimal" data-length>
+                    </div>
+                    <div>
+                        <label for="thigh-length">Thigh length</label>
+                        <input id="thigh-length" name="thigh_length" type="number" min="0.1" step="0.1" inputmode="decimal" data-length>
+                    </div>
+                    <div>
+                        <label for="calf-length">Calf length</label>
+                        <input id="calf-length" name="calf_length" type="number" min="0.1" step="0.1" inputmode="decimal" data-length>
+                    </div>
+                </div>
+
+                <label for="other-measurements">Other relevant lengths or fit notes</label>
+                <textarea id="other-measurements" name="other_measurements" rows="4" placeholder="Add any other measurements and note their units."></textarea>
+
+                <div class="account-actions">
+                    <button class="button" type="submit">Save measurements</button>
+                    <button class="button" id="delete-profile" type="button">Delete saved measurements</button>
+                    <button class="button" id="sign-out" type="button">Sign out</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>© 2026 Oxide Equipment</p>
+    </footer>
+    <script type="module" src="account.js"></script>
+</body>
+</html>

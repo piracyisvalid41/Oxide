@@ -92,3 +92,50 @@ a:visited {
     cursor: pointer;
     font: inherit;
 }
+
+.account-panel {
+    max-width: 600px;
+}
+
+.account-panel label {
+    display: block;
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+.account-panel input,
+.account-panel select,
+.account-panel textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #000;
+    font: inherit;
+}
+
+.measurement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0 16px;
+}
+
+.account-status {
+    padding: 12px;
+    border: 1px solid #777;
+}
+
+.account-status:empty {
+    display: none;
+}
+
+.account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.account-actions button {
+    cursor: pointer;
+    font: inherit;
+}
