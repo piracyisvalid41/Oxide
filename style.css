@@ -1,0 +1,28 @@
+body {
+    max-width: 800px;
+    margin: 24px auto;
+    padding: 0 16px;
+    color: #000;
+    background: #fff;
+    font-family: Arial, sans-serif;
+}
+
+a,
+a:visited {
+    color: #000;
+}
+
+.button {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 2px outset #aaa;
+    background: #eee;
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.button:hover,
+.button:focus {
+    background: #ddd;
+}
