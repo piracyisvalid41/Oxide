@@ -1,0 +1,4 @@
+echo "*.min.js" > .gitignore
+echo "*.min.css" >> .gitignore
+echo "node_modules/" >> .gitignore
+echo ".env" >> .gitignore
