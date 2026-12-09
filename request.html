@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Request a quote for custom Oxide powerlifting and strongman equipment.">
+    <title>Request a Quote | Oxide Equipment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a class="brand" href="index.html" aria-label="Oxide Equipment home">OXIDE</a>
+        <nav aria-label="Main navigation">
+            <a href="index.html#equipment">Equipment</a>
+            <span aria-hidden="true"> | </span>
+            <a href="builds.html">Custom builds</a>
+            <span aria-hidden="true"> | </span>
+            <a href="request.html" aria-current="page">Request a quote</a>
+            <span aria-hidden="true"> | </span>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <h1>Request a quote</h1>
+        <p>Tell us what you need and we’ll follow up to discuss your build.</p>
+        <p>Submitting opens an email draft in your email app. Replace <code>you@example.com</code> with your business email before publishing.</p>
+
+        <form class="request-form" action="mailto:you@example.com?subject=Custom%20equipment%20quote%20request" method="post" enctype="text/plain">
+            <label for="name">Name</label>
+            <input id="name" name="Name" type="text" autocomplete="name" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="Reply email" type="email" autocomplete="email" required>
+
+            <label for="equipment">Equipment type</label>
+            <select id="equipment" name="Equipment type" required>
+                <option value="">Choose one</option>
+                <option>Powerlifting equipment</option>
+                <option>Strongman equipment</option>
+                <option>Other custom build</option>
+            </select>
+
+            <label for="details">What would you like built?</label>
+            <textarea id="details" name="Build details" rows="6" placeholder="Include dimensions, intended use, quantity, or other important details." required></textarea>
+
+            <button class="button" type="submit">Prepare quote request</button>
+        </form>
+
+        <p><a href="builds.html">Browse custom build examples</a></p>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>© 2026 Oxide Equipment</p>
+    </footer>
+</body>
+</html>

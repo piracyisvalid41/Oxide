@@ -9,11 +9,13 @@
 </head>
 <body>
     <header>
-        <a href="index.html" aria-label="Oxide Equipment home">OXIDE</a>
+        <a class="brand" href="index.html" aria-label="Oxide Equipment home">OXIDE</a>
         <nav aria-label="Main navigation">
             <a href="index.html#equipment">Equipment</a>
             <span aria-hidden="true"> | </span>
             <a href="builds.html" aria-current="page">Custom builds</a>
+            <span aria-hidden="true"> | </span>
+            <a href="request.html">Request a quote</a>
             <span aria-hidden="true"> | </span>
             <a href="contact.html">Contact</a>
         </nav>
@@ -24,20 +26,24 @@
     <main>
         <h1>Custom builds</h1>
         <p>Build examples</p>
-        <ul>
-            <li>
-                <h2>[Build name]</h2>
+        <div class="image-grid">
+            <figure>
+                <div class="image-placeholder" role="img" aria-label="Image placeholder for build one">Image placeholder</div>
+                <figcaption>[Build name]</figcaption>
                 <p>[Short build description]</p>
-            </li>
-            <li>
-                <h2>[Build name]</h2>
+            </figure>
+            <figure>
+                <div class="image-placeholder" role="img" aria-label="Image placeholder for build two">Image placeholder</div>
+                <figcaption>[Build name]</figcaption>
                 <p>[Short build description]</p>
-            </li>
-            <li>
-                <h2>[Build name]</h2>
+            </figure>
+            <figure>
+                <div class="image-placeholder" role="img" aria-label="Image placeholder for build three">Image placeholder</div>
+                <figcaption>[Build name]</figcaption>
                 <p>[Short build description]</p>
-            </li>
-        </ul>
+            </figure>
+        </div>
+        <p><a class="button" href="request.html">Request a quote</a></p>
         <p><a class="button" href="index.html">Back to home</a></p>
     </main>
 

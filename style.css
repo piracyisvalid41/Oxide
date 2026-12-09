@@ -12,6 +12,14 @@ a:visited {
     color: #000;
 }
 
+.brand {
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    font-size: 28px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
 .button {
     display: inline-block;
     padding: 6px 12px;
@@ -25,4 +33,54 @@ a:visited {
 .button:hover,
 .button:focus {
     background: #ddd;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.image-grid figure {
+    margin: 0;
+}
+
+.image-placeholder {
+    display: grid;
+    min-height: 160px;
+    place-items: center;
+    border: 1px dashed #000;
+    background: #f4f4f4;
+    color: #555;
+}
+
+.image-grid figcaption {
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+.request-form {
+    max-width: 600px;
+}
+
+.request-form label {
+    display: block;
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+.request-form input,
+.request-form select,
+.request-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #000;
+    font: inherit;
+}
+
+.request-form button {
+    margin-top: 16px;
+    cursor: pointer;
+    font: inherit;
 }
