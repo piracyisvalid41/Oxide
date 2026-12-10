@@ -12,13 +12,10 @@
         <a class="brand" href="index.html" aria-label="Oxide Equipment home">OXIDE</a>
         <nav aria-label="Main navigation">
             <a href="index.html#equipment">Equipment</a>
-            <span aria-hidden="true"> | </span>
             <a href="builds.html">Build examples</a>
-            <span aria-hidden="true"> | </span>
+            <a href="blog.html">Blog</a>
             <a href="request.html">Request a quote</a>
-            <span aria-hidden="true"> | </span>
             <a href="account.html" aria-current="page">Account</a>
-            <span aria-hidden="true"> | </span>
             <a href="contact.html">Contact</a>
         </nav>
     </header>
@@ -26,14 +23,15 @@
     <hr>
 
     <main>
-        <h1>Your account</h1>
-        <p>Create an account or sign in to save and edit your measurements. Measurement fields are optional; only enter what you want to save.</p>
+        <h1>Save your measurements</h1>
+        <p>Create an account to keep your measurements for future equipment enquiries. All measurement fields are optional.</p>
 
         <p id="account-status" class="account-status" role="status" aria-live="polite"></p>
-        <p id="config-notice" hidden>Account sign-in needs to be configured. Follow the setup steps in <code>ACCOUNT_SETUP.md</code>.</p>
+        <p id="config-notice" hidden>Account services are not available yet. Please try again later.</p>
 
         <section id="auth-section" class="account-panel" aria-labelledby="auth-heading" hidden>
-            <h2 id="auth-heading">Sign in or create an account</h2>
+            <h2 id="auth-heading">Your Oxide account</h2>
+            <p class="account-note">Authentication is handled by Supabase. Your password is never stored by Oxide. Saved measurements are private to your account, and you can update or delete them at any time.</p>
             <form id="auth-form">
                 <label for="auth-email">Email</label>
                 <input id="auth-email" name="email" type="email" autocomplete="email" required>
@@ -42,15 +40,17 @@
                 <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required>
 
                 <div class="account-actions">
-                    <button class="button" type="submit" data-auth-action="sign-in">Sign in</button>
                     <button class="button" type="submit" data-auth-action="sign-up">Create account</button>
+                    <button class="button secondary" type="submit" data-auth-action="sign-in">Sign in</button>
                 </div>
             </form>
+            <p class="account-note">New here? Choose Create account. Already registered? Choose Sign in.</p>
         </section>
 
         <section id="profile-section" class="account-panel" aria-labelledby="profile-heading" hidden>
             <h2 id="profile-heading">Saved measurements</h2>
             <p id="signed-in-email"></p>
+            <p class="account-note">Only your account can access these measurements. Use the unit selector to convert the values, or delete your profile data whenever you like.</p>
             <form id="profile-form" class="request-form">
                 <label for="unit">Measurement units</label>
                 <select id="unit" name="unit">
@@ -102,10 +102,16 @@
 
                 <div class="account-actions">
                     <button class="button" type="submit">Save measurements</button>
-                    <button class="button" id="delete-profile" type="button">Delete saved measurements</button>
+                    <button class="button danger" id="delete-profile" type="button">Delete saved measurements</button>
                     <button class="button" id="sign-out" type="button">Sign out</button>
                 </div>
             </form>
+
+            <hr>
+
+            <h3>Delete account</h3>
+            <p>This permanently deletes your account, saved measurements, and quote requests and files linked to this account.</p>
+            <button class="button danger" id="delete-account" type="button">Delete account permanently</button>
         </section>
     </main>
 

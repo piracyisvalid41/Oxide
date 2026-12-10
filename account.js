@@ -13,6 +13,7 @@ const lengthInputs = Array.from(document.querySelectorAll("[data-length]"));
 const authButtons = Array.from(authForm.querySelectorAll("[data-auth-action]"));
 const signOutButton = document.getElementById("sign-out");
 const deleteProfileButton = document.getElementById("delete-profile");
+const deleteAccountButton = document.getElementById("delete-account");
 let currentUnit = "in";
 
 const measurementFields = [
@@ -230,6 +231,37 @@ async function initialize() {
         }
         resetProfile();
         showStatus("Your saved measurements have been deleted.", false);
+    });
+
+    deleteAccountButton.addEventListener("click", async () => {
+        const confirmation = window.prompt(
+            "This permanently deletes your account and associated data. Type DELETE to continue."
+        );
+        if (confirmation !== "DELETE") {
+            return;
+        }
+
+        deleteAccountButton.disabled = true;
+        try {
+            const { error: deleteError } = await client.functions.invoke("delete-account");
+            if (deleteError) {
+                showStatus(`Account deletion failed: ${deleteError.message}`, true);
+                return;
+            }
+
+            const { error: signOutError } = await client.auth.signOut({ scope: "local" });
+            setAuthenticated(null);
+            resetProfile();
+            if (signOutError) {
+                showStatus(`Account deleted, but this browser session could not be cleared: ${signOutError.message}`, true);
+                return;
+            }
+            showStatus("Your account and associated data have been deleted.", false);
+        } catch (error) {
+            showStatus(`Account deletion failed: ${error.message}`, true);
+        } finally {
+            deleteAccountButton.disabled = false;
+        }
     });
 }
 

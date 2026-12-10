@@ -4,35 +4,56 @@ body {
     padding: 0 16px;
     color: #000;
     background: #fff;
-    font-family: Arial, sans-serif;
+    font: 16px "Times New Roman", Times, serif;
 }
 
-a,
-a:visited {
-    color: #000;
+nav {
+    margin-top: 8px;
+}
+
+nav a {
+    margin-right: 10px;
 }
 
 .brand {
+    color: #000;
     font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-    font-size: 28px;
+    font-size: 30px;
     font-weight: normal;
     letter-spacing: 2px;
     text-decoration: none;
 }
 
+hr {
+    margin: 16px 0;
+}
+
 .button {
     display: inline-block;
-    padding: 6px 12px;
+    padding: 4px 10px;
     border: 2px outset #aaa;
     background: #eee;
     color: #000;
+    font: inherit;
     font-weight: bold;
     text-decoration: none;
+}
+
+a.button,
+a.button:visited {
+    color: #000;
 }
 
 .button:hover,
 .button:focus {
     background: #ddd;
+}
+
+.button.secondary,
+.button.danger {
+    border-color: #aaa;
+    background: #eee;
+    color: #000;
 }
 
 .image-grid {
@@ -55,10 +76,10 @@ a:visited {
 
 .image-placeholder {
     display: grid;
-    min-height: 160px;
+    min-height: 140px;
     place-items: center;
-    border: 1px dashed #000;
-    background: #f4f4f4;
+    border: 1px solid #999;
+    background: #eee;
     color: #555;
 }
 
@@ -67,11 +88,13 @@ a:visited {
     font-weight: bold;
 }
 
-.request-form {
+.request-form,
+.account-panel {
     max-width: 600px;
 }
 
-.request-form label {
+.request-form label,
+.account-panel label {
     display: block;
     margin-top: 16px;
     font-weight: bold;
@@ -79,11 +102,14 @@ a:visited {
 
 .request-form input,
 .request-form select,
-.request-form textarea {
+.request-form textarea,
+.account-panel input,
+.account-panel select,
+.account-panel textarea {
     box-sizing: border-box;
     width: 100%;
-    padding: 8px;
-    border: 1px solid #000;
+    padding: 6px;
+    border: 1px solid #888;
     font: inherit;
 }
 
@@ -94,23 +120,16 @@ a:visited {
 }
 
 .account-panel {
-    max-width: 600px;
+    padding: 12px;
+    border: 1px solid #999;
 }
 
-.account-panel label {
-    display: block;
-    margin-top: 16px;
-    font-weight: bold;
+.account-panel h2 {
+    margin-top: 0;
 }
 
-.account-panel input,
-.account-panel select,
-.account-panel textarea {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #000;
-    font: inherit;
+.account-note {
+    color: #444;
 }
 
 .measurement-grid {
@@ -120,8 +139,8 @@ a:visited {
 }
 
 .account-status {
-    padding: 12px;
-    border: 1px solid #777;
+    padding: 10px;
+    border: 1px solid #999;
 }
 
 .account-status:empty {
@@ -129,13 +148,34 @@ a:visited {
 }
 
 .account-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
     margin-top: 16px;
 }
 
 .account-actions button {
+    margin-right: 8px;
     cursor: pointer;
     font: inherit;
+}
+
+.blog-post {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #999;
+}
+
+.build-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.build-card {
+    margin: 0;
+}
+
+model-viewer {
+    display: block;
+    width: 100%;
+    min-height: 280px;
+    border: 1px solid #999;
+    background: #eee;
 }

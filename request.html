@@ -12,13 +12,10 @@
         <a class="brand" href="index.html" aria-label="Oxide Equipment home">OXIDE</a>
         <nav aria-label="Main navigation">
             <a href="index.html#equipment">Equipment</a>
-            <span aria-hidden="true"> | </span>
-            <a href="builds.html">Custom builds</a>
-            <span aria-hidden="true"> | </span>
+            <a href="builds.html">Build examples</a>
+            <a href="blog.html">Blog</a>
             <a href="request.html" aria-current="page">Request a quote</a>
-            <span aria-hidden="true"> | </span>
             <a href="account.html">Account</a>
-            <span aria-hidden="true"> | </span>
             <a href="contact.html">Contact</a>
         </nav>
     </header>
@@ -28,9 +25,11 @@
     <main>
         <h1>Request a quote</h1>
         <p>Choose your equipment and specifications. Add anything else you want in the details field and we’ll follow up to discuss your build.</p>
-        <p>Submitting opens an email draft in your email app. Replace <code>you@example.com</code> with your business email before publishing.</p>
+        <p>Quote requests are stored privately for review. Attach up to five JPG, PNG, WebP, TXT, or Markdown files; each file can be up to 2 MB, with 5 MB total per request.</p>
 
-        <form class="request-form" action="mailto:you@example.com?subject=Custom%20equipment%20quote%20request" method="post" enctype="text/plain">
+        <p id="request-status" class="account-status" role="status" aria-live="polite"></p>
+
+        <form id="request-form" class="request-form" method="post" enctype="multipart/form-data">
             <label for="name">Name</label>
             <input id="name" name="Name" type="text" autocomplete="name" required>
 
@@ -58,8 +57,8 @@
             <label for="finish">Finish and color</label>
             <input id="finish" name="Finish and color" type="text" placeholder="For example, bare steel or powder coat">
 
-            <label for="attachments">Attachments or features</label>
-            <input id="attachments" name="Attachments or features" type="text" placeholder="Handles, pads, adjustment points, or other features">
+            <label for="features">Attachments or features</label>
+            <input id="features" name="Attachments or features" type="text" placeholder="Handles, pads, adjustment points, or other features">
 
             <label for="quantity">Quantity</label>
             <input id="quantity" name="Quantity" type="number" min="1" value="1">
@@ -67,7 +66,13 @@
             <label for="details">Anything else you want customized?</label>
             <textarea id="details" name="Build details" rows="6" placeholder="Describe the intended use and any details, preferences, or special requirements." required></textarea>
 
-            <button class="button" type="submit">Prepare quote request</button>
+            <label for="attachments">Attach images or text files (optional)</label>
+            <input id="attachments" name="attachments" type="file" multiple
+                accept=".jpg,.jpeg,.png,.webp,.txt,.md,image/jpeg,image/png,image/webp,text/plain,text/markdown"
+                aria-describedby="attachment-help">
+            <p id="attachment-help">Accepted: JPG, PNG, WebP, TXT, Markdown. Maximum five files, 2 MB each, 5 MB total.</p>
+
+            <button class="button" id="submit-quote" type="submit">Send quote request</button>
         </form>
 
         <p><a href="account.html">Create an account to save your measurements.</a></p>
@@ -79,19 +84,6 @@
     <footer>
         <p>© 2026 Oxide Equipment</p>
     </footer>
-    <script>
-        const quoteParams = new URLSearchParams(window.location.search);
-        const equipmentType = quoteParams.get("type");
-        const equipmentItem = quoteParams.get("item");
-        const equipmentSelect = document.getElementById("equipment");
-        const equipmentInput = document.getElementById("item");
-
-        if (equipmentType && Array.from(equipmentSelect.options).some(option => option.value === equipmentType)) {
-            equipmentSelect.value = equipmentType;
-        }
-        if (equipmentItem) {
-            equipmentInput.value = equipmentItem;
-        }
-    </script>
+    <script type="module" src="request.js"></script>
 </body>
 </html>
