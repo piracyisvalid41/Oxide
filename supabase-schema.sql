@@ -14,6 +14,8 @@ create table if not exists public.measurement_profiles (
     updated_at timestamptz not null default now()
 );
 
+grant select, insert, update, delete on public.measurement_profiles to authenticated;
+
 alter table public.measurement_profiles enable row level security;
 
 drop policy if exists "Users can view their own measurements" on public.measurement_profiles;
@@ -54,6 +56,8 @@ create table if not exists public.quote_requests (
     attachment_metadata jsonb not null default '[]'::jsonb,
     created_at timestamptz not null default now()
 );
+
+grant select, insert on public.quote_requests to service_role;
 
 alter table public.quote_requests enable row level security;
 
