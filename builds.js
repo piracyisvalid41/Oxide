@@ -21,15 +21,18 @@ async function renderBuildExamples() {
         figure.className = "build-card";
 
         const viewer = document.createElement("model-viewer");
-        viewer.setAttribute("src", example.model);
         viewer.setAttribute("alt", example.alt);
         viewer.setAttribute("camera-controls", "");
         viewer.setAttribute("touch-action", "pan-y");
         viewer.setAttribute("interaction-prompt", "auto");
         viewer.setAttribute("loading", "lazy");
+        if (example.orientation) {
+            viewer.setAttribute("orientation", example.orientation);
+        }
         if (example.poster) {
             viewer.setAttribute("poster", example.poster);
         }
+        viewer.setAttribute("src", example.model);
 
         viewer.addEventListener("load", () => {
             for (const material of viewer.model.materials) {

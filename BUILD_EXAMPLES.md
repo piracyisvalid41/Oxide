@@ -17,3 +17,5 @@
 3. Optionally add a `poster` image path to show before the model loads. The viewer supports dragging to rotate and standard scroll/pinch zoom controls.
 
 The page loads Google's `<model-viewer>` module only when at least one model is listed. Model files must be owned or licensed for use on this site.
+
+If a model's up-axis differs from the viewer's expected orientation, add an `orientation` value in degrees, such as `orientation: "-90deg 0deg 0deg"` for a model whose vertical axis is Z.
