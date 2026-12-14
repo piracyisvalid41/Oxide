@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Manage Oxide Equipment website preferences.">
+    <title>Settings | Oxide Equipment</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+    <header>
+        <a class="brand" href="index.html" aria-label="Oxide Equipment home">OXIDE</a>
+        <div class="header-tools">
+            <form class="site-search" action="search.html" method="get" role="search">
+                <label class="visually-hidden" for="site-search-query">Search</label>
+                <input id="site-search-query" name="q" type="search" placeholder="Search..." required>
+                <button type="submit" aria-label="Search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+                </button>
+            </form>
+            <a href="settings.html" aria-current="page">Settings</a>
+            <a href="account.html">Log in</a>
+        </div>
+        <nav aria-label="Main navigation">
+            <a href="index.html#equipment">Equipment</a>
+            <a href="builds.html">Build examples</a>
+            <a href="blog.html">Blog</a>
+            <a href="request.html">Request a quote</a>
+            <a href="account.html">Account</a>
+            <a href="contact.html">Contact</a>
+            <a href="certifications.html">Certifications</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <h1>Settings</h1>
+        <section class="settings-panel" aria-labelledby="appearance-heading">
+            <h2 id="appearance-heading">Appearance</h2>
+            <p>Choose how the website looks on this device.</p>
+            <label class="settings-toggle" for="dark-mode-toggle">
+                <input id="dark-mode-toggle" type="checkbox">
+                Dark mode
+            </label>
+            <p id="settings-status" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>© 2026 Oxide Equipment</p>
+        <p><a href="privacy.html">Privacy statement</a></p>
+    </footer>
+</body>
+</html>

@@ -1,10 +1,19 @@
 export const buildExamples = [
     {
-        title: "Monolift rack (Not a real build, actual .step diagrams will be provided at a later point)",
-        description: "Monolift rack with adjustable safety arms",
+        title: "The Titus (TM) - Pro Level Competition Rack",
+        description: "Monolift rack with adjustable safety arms.",
         model: "models/Monolift.glb",
         alt: "Monolift competition rack",
         poster: "images/monoliftexample.png",
+        highlights: [
+            "Target capacity: 1,800 lb",
+            "Adjustable rack height",
+            "Adjustable monolift arms"
+        ],
+        specifications: [
+            { label: "Material", value: "7-gauge stainless steel" },
+            { label: "Made in", value: "United States" }
+        ],
         requestType: "Powerlifting",
         requestItem: "Custom build"
     }

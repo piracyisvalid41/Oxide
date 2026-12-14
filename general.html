@@ -6,10 +6,22 @@
     <meta name="description" content="Request custom general-purpose strength equipment from Oxide Equipment.">
     <title>General Equipment | Oxide Equipment</title>
     <link rel="stylesheet" href="style.css">
+    <script src="theme.js" defer></script>
 </head>
 <body>
     <header>
         <a class="brand" href="index.html" aria-label="Oxide Equipment home">OXIDE</a>
+        <div class="header-tools">
+            <form class="site-search" action="search.html" method="get" role="search">
+                <label class="visually-hidden" for="site-search-query">Search</label>
+                <input id="site-search-query" name="q" type="search" placeholder="Search..." required>
+                <button type="submit" aria-label="Search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+                </button>
+            </form>
+            <a href="settings.html">Settings</a>
+            <a href="account.html">Log in</a>
+        </div>
         <nav aria-label="Main navigation">
             <a href="index.html#equipment">Equipment</a>
             <a href="builds.html">Build examples</a>
@@ -17,6 +29,7 @@
             <a href="request.html">Request a quote</a>
             <a href="account.html">Account</a>
             <a href="contact.html">Contact</a>
+            <a href="certifications.html">Certifications</a>
         </nav>
     </header>
     <hr>

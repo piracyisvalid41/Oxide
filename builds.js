@@ -27,27 +27,66 @@ async function renderBuildExamples() {
         viewer.setAttribute("touch-action", "pan-y");
         viewer.setAttribute("interaction-prompt", "auto");
         viewer.setAttribute("loading", "lazy");
-        viewer.setAttribute("exposure", "1");
-        viewer.setAttribute("shadow-intensity", "0.25");
-        viewer.textContent = "Interactive 3D model preview.";
         if (example.poster) {
             viewer.setAttribute("poster", example.poster);
         }
 
-        const modelStatus = document.createElement("p");
-        modelStatus.hidden = true;
-        viewer.addEventListener("error", () => {
-            modelStatus.textContent = "This 3D model could not be loaded.";
-            modelStatus.hidden = false;
+        viewer.addEventListener("load", () => {
+            for (const material of viewer.model.materials) {
+                const pbr = material.pbrMetallicRoughness;
+                pbr.setBaseColorFactor([0.06, 0.07, 0.07, 1]);
+                pbr.setMetallicFactor(0.35);
+                pbr.setRoughnessFactor(0.5);
+            }
         });
 
         const caption = document.createElement("figcaption");
         caption.textContent = example.title;
-        figure.append(viewer, modelStatus, caption);
+        figure.append(viewer, caption);
 
         const description = document.createElement("p");
         description.textContent = example.description;
         figure.append(description);
+
+        if (example.highlights?.length) {
+            const highlights = document.createElement("section");
+            highlights.className = "build-details";
+
+            const highlightsTitle = document.createElement("h2");
+            highlightsTitle.textContent = "Rack highlights";
+            const highlightsList = document.createElement("ul");
+            for (const highlight of example.highlights) {
+                const item = document.createElement("li");
+                item.textContent = highlight;
+                highlightsList.append(item);
+            }
+            highlights.append(highlightsTitle, highlightsList);
+            figure.append(highlights);
+        }
+
+        if (example.specifications?.length) {
+            const specifications = document.createElement("section");
+            specifications.className = "build-details";
+
+            const specificationsTitle = document.createElement("h2");
+            specificationsTitle.textContent = "Specifications";
+            const table = document.createElement("table");
+            table.className = "build-specifications";
+            const tableBody = document.createElement("tbody");
+            for (const specification of example.specifications) {
+                const row = document.createElement("tr");
+                const label = document.createElement("th");
+                label.scope = "row";
+                label.textContent = specification.label;
+                const value = document.createElement("td");
+                value.textContent = specification.value;
+                row.append(label, value);
+                tableBody.append(row);
+            }
+            table.append(tableBody);
+            specifications.append(specificationsTitle, table);
+            figure.append(specifications);
+        }
 
         if (example.requestType && example.requestItem) {
             const quoteLink = document.createElement("a");

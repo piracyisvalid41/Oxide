@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search Oxide Equipment products, builds, and information.">
+    <title>Search | Oxide Equipment</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+    <header>
+        <a class="brand" href="index.html" aria-label="Oxide Equipment home">OXIDE</a>
+        <div class="header-tools">
+            <form class="site-search" action="search.html" method="get" role="search">
+                <label class="visually-hidden" for="site-search-query">Search</label>
+                <input id="site-search-query" name="q" type="search" placeholder="Search..." required>
+                <button type="submit" aria-label="Search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+                </button>
+            </form>
+            <a href="settings.html">Settings</a>
+            <a href="account.html">Log in</a>
+        </div>
+        <nav aria-label="Main navigation">
+            <a href="index.html#equipment">Equipment</a>
+            <a href="builds.html">Build examples</a>
+            <a href="blog.html">Blog</a>
+            <a href="request.html">Request a quote</a>
+            <a href="account.html">Account</a>
+            <a href="contact.html">Contact</a>
+            <a href="certifications.html">Certifications</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        <h1>Search</h1>
+        <form id="search-form" action="search.html" method="get" role="search">
+            <label for="search-query">Search equipment, builds, and pages</label>
+            <input id="search-query" name="q" type="search" required>
+            <button class="button" type="submit">Search</button>
+        </form>
+        <p id="search-status" role="status" aria-live="polite"></p>
+        <ul id="search-results" class="search-results"></ul>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>© 2026 Oxide Equipment</p>
+        <p><a href="privacy.html">Privacy statement</a></p>
+    </footer>
+    <script type="module" src="search.js"></script>
+</body>
+</html>

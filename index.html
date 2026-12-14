@@ -6,10 +6,22 @@
     <meta name="description" content="Custom, hand-welded powerlifting and strongman equipment by Oxide Equipment.">
     <title>Oxide Equipment | Built for Strength</title>
     <link rel="stylesheet" href="style.css">
+    <script src="theme.js" defer></script>
 </head>
 <body>
     <header>
         <a class="brand" href="#" aria-label="Oxide Equipment home">OXIDE</a>
+        <div class="header-tools">
+            <form class="site-search" action="search.html" method="get" role="search">
+                <label class="visually-hidden" for="site-search-query">Search</label>
+                <input id="site-search-query" name="q" type="search" placeholder="Search..." required>
+                <button type="submit" aria-label="Search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+                </button>
+            </form>
+            <a href="settings.html">Settings</a>
+            <a href="account.html">Log in</a>
+        </div>
         <nav aria-label="Main navigation">
             <a href="#equipment">Equipment</a>
             <a href="builds.html">Build examples</a>
@@ -17,25 +29,24 @@
             <a href="request.html">Request a quote</a>
             <a href="account.html">Account</a>
             <a href="contact.html">Contact</a>
+            <a href="certifications.html">Certifications</a>
         </nav>
     </header>
 
     <hr>
 
     <main>
-        <section aria-labelledby="hero-title">
-            <h1 id="hero-title">Made for durability not cost.</h1>
-            <p>Handmade powerlifting and strongman equipment, built to your own custom specifications.</p>
+        <section aria-labelledby="quality-title">
+            <h1 id="quality-title">Equipment made for your ultimate specification</h1>
         </section>
 
         <hr>
 
-        <section id="equipment" aria-labelledby="equipment-title">
-            <h2 id="equipment-title">Equipment</h2>
+        <section id="equipment" aria-label="Equipment categories">
             <div class="image-grid">
                 <figure>
                     <figcaption>Powerlifting equipment</figcaption>
-                    <div class="image-placeholder" role="img" aria-label="Powerlifting equipment photos coming soon">Photos coming soon</div>
+                    <img src="images/monoliftexample.png" alt="Titus Monolift Competition Rack mock-up render" loading="lazy" decoding="async">
                     <p><a class="button" href="powerlifting.html">Explore powerlifting</a></p>
                 </figure>
                 <figure>

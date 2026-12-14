@@ -6,10 +6,22 @@
     <meta name="description" content="Custom powerlifting and strongman equipment builds by Oxide Equipment.">
     <title>Custom Builds | Oxide Equipment</title>
     <link rel="stylesheet" href="style.css">
+    <script src="theme.js" defer></script>
 </head>
 <body>
     <header>
         <a class="brand" href="index.html" aria-label="Oxide Equipment home">OXIDE</a>
+        <div class="header-tools">
+            <form class="site-search" action="search.html" method="get" role="search">
+                <label class="visually-hidden" for="site-search-query">Search</label>
+                <input id="site-search-query" name="q" type="search" placeholder="Search..." required>
+                <button type="submit" aria-label="Search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
+                </button>
+            </form>
+            <a href="settings.html">Settings</a>
+            <a href="account.html">Log in</a>
+        </div>
         <nav aria-label="Main navigation">
             <a href="index.html#equipment">Equipment</a>
             <a href="builds.html" aria-current="page">Build examples</a>
@@ -17,6 +29,7 @@
             <a href="request.html">Request a quote</a>
             <a href="account.html">Account</a>
             <a href="contact.html">Contact</a>
+            <a href="certifications.html">Certifications</a>
         </nav>
     </header>
 
@@ -24,7 +37,7 @@
 
     <main>
         <h1>Build examples</h1>
-        <p class="category-intro">Drag to rotate a model. Scroll or pinch to zoom. We’re preparing the first 3D build examples.</p>
+        <p class="category-intro">All models shown are mock-ups. Higher-quality models that have completed safety testing will be posted here soon.</p>
         <p id="build-empty">3D models will appear here as examples are added.</p>
         <div id="build-gallery" class="build-gallery"></div>
         <p><a class="button" href="request.html">Request a quote</a></p>
