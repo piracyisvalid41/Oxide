@@ -177,5 +177,6 @@ model-viewer {
     width: 100%;
     min-height: 280px;
     border: 1px solid #999;
-    background: #eee;
+    background: #bfc3c7;
+    --poster-color: #bfc3c7;
 }

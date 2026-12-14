@@ -27,14 +27,23 @@ async function renderBuildExamples() {
         viewer.setAttribute("touch-action", "pan-y");
         viewer.setAttribute("interaction-prompt", "auto");
         viewer.setAttribute("loading", "lazy");
+        viewer.setAttribute("exposure", "1");
+        viewer.setAttribute("shadow-intensity", "0.25");
         viewer.textContent = "Interactive 3D model preview.";
         if (example.poster) {
             viewer.setAttribute("poster", example.poster);
         }
 
+        const modelStatus = document.createElement("p");
+        modelStatus.hidden = true;
+        viewer.addEventListener("error", () => {
+            modelStatus.textContent = "This 3D model could not be loaded.";
+            modelStatus.hidden = false;
+        });
+
         const caption = document.createElement("figcaption");
         caption.textContent = example.title;
-        figure.append(viewer, caption);
+        figure.append(viewer, modelStatus, caption);
 
         const description = document.createElement("p");
         description.textContent = example.description;
