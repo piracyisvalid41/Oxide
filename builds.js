@@ -23,7 +23,7 @@ async function renderBuildExamples() {
         const viewer = document.createElement("model-viewer");
         viewer.setAttribute("alt", example.alt);
         viewer.setAttribute("camera-controls", "");
-        viewer.setAttribute("camera-orbit", "90deg 75deg auto");
+        viewer.setAttribute("camera-orbit", "0deg 75deg auto");
         viewer.setAttribute("touch-action", "pan-y");
         viewer.setAttribute("interaction-prompt", "auto");
         viewer.setAttribute("loading", "lazy");
