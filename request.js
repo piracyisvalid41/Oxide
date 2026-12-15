@@ -62,9 +62,13 @@ if (SUPABASE_URL.includes("YOUR_PROJECT_ID") || SUPABASE_ANON_KEY.includes("YOUR
     submitButton.disabled = true;
 } else {
     const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let isSubmitting = false;
 
     form.addEventListener("submit", async event => {
         event.preventDefault();
+        if (isSubmitting) {
+            return;
+        }
         if (!form.reportValidity()) {
             return;
         }
@@ -75,7 +79,9 @@ if (SUPABASE_URL.includes("YOUR_PROJECT_ID") || SUPABASE_ANON_KEY.includes("YOUR
             return;
         }
 
+        isSubmitting = true;
         submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
         showStatus("Sending your quote request...");
         try {
             const { data: sessionData, error: sessionError } = await client.auth.getSession();
@@ -109,7 +115,9 @@ if (SUPABASE_URL.includes("YOUR_PROJECT_ID") || SUPABASE_ANON_KEY.includes("YOUR
         } catch (error) {
             showStatus(`Could not send your quote request: ${error.message}`, true);
         } finally {
+            isSubmitting = false;
             submitButton.disabled = false;
+            submitButton.textContent = "Send quote request";
         }
     });
 }
