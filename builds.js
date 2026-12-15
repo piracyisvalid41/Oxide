@@ -7,46 +7,21 @@ async function renderBuildExamples() {
     if (buildExamples.length === 0) {
         return;
     }
-
-    try {
-        await import("https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js");
-    } catch (error) {
-        emptyMessage.textContent = `3D previews could not load: ${error.message}`;
-        return;
-    }
-
     emptyMessage.hidden = true;
     for (const example of buildExamples) {
         const figure = document.createElement("figure");
         figure.className = "build-card";
 
-        const viewer = document.createElement("model-viewer");
-        viewer.setAttribute("alt", example.alt);
-        viewer.setAttribute("camera-controls", "");
-        viewer.setAttribute("camera-orbit", "0deg 75deg auto");
-        viewer.setAttribute("touch-action", "pan-y");
-        viewer.setAttribute("interaction-prompt", "auto");
-        viewer.setAttribute("loading", "lazy");
-        if (example.orientation) {
-            viewer.setAttribute("orientation", example.orientation);
-        }
-        if (example.poster) {
-            viewer.setAttribute("poster", example.poster);
-        }
-        viewer.setAttribute("src", example.model);
-
-        viewer.addEventListener("load", () => {
-            for (const material of viewer.model.materials) {
-                const pbr = material.pbrMetallicRoughness;
-                pbr.setBaseColorFactor([0.06, 0.07, 0.07, 1]);
-                pbr.setMetallicFactor(0.35);
-                pbr.setRoughnessFactor(0.5);
-            }
-        });
+        const image = document.createElement("img");
+        image.className = "build-image";
+        image.src = example.poster;
+        image.alt = example.alt;
+        image.loading = "lazy";
+        image.decoding = "async";
 
         const caption = document.createElement("figcaption");
         caption.textContent = example.title;
-        figure.append(viewer, caption);
+        figure.append(image, caption);
 
         const description = document.createElement("p");
         description.textContent = example.description;

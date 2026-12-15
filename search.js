@@ -28,8 +28,8 @@ const pages = [
     {
         title: "Build examples",
         href: "builds.html",
-        description: "Browse interactive 3D equipment models and build details.",
-        keywords: "3D CAD model gallery"
+        description: "Browse equipment build renders and build details.",
+        keywords: "build render gallery"
     },
     {
         title: "Blog",

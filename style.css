@@ -372,12 +372,12 @@ a.button:visited {
     font-weight: bold;
 }
 
-model-viewer {
+.build-image {
     display: block;
     width: 100%;
     height: clamp(280px, 50vw, 480px);
+    object-fit: contain;
     background: var(--viewer-background);
-    --poster-color: var(--viewer-background);
 }
 
 @media (max-width: 700px) {
