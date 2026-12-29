@@ -12,16 +12,52 @@ async function renderBuildExamples() {
         const figure = document.createElement("figure");
         figure.className = "build-card";
 
+        const imageSources = example.images?.length ? example.images : [example.poster];
+        const imageGallery = document.createElement("div");
+        imageGallery.className = "build-image-gallery";
+        imageGallery.setAttribute("aria-label", `${example.title} images`);
+
         const image = document.createElement("img");
         image.className = "build-image";
-        image.src = example.poster;
+        image.src = imageSources[0];
         image.alt = example.alt;
         image.loading = "lazy";
         image.decoding = "async";
+        imageGallery.setAttribute("role", "group");
+        imageGallery.append(image);
+
+        if (imageSources.length > 1) {
+            let activeImageIndex = 0;
+            const controls = document.createElement("div");
+            controls.className = "build-image-controls";
+
+            const previousButton = document.createElement("button");
+            previousButton.type = "button";
+            previousButton.className = "button build-image-nav";
+            previousButton.textContent = "←";
+            previousButton.setAttribute("aria-label", `Previous ${example.title} image`);
+
+            const nextButton = document.createElement("button");
+            nextButton.type = "button";
+            nextButton.className = "button build-image-nav";
+            nextButton.textContent = "→";
+            nextButton.setAttribute("aria-label", `Next ${example.title} image`);
+
+            function showImage(index) {
+                activeImageIndex = (index + imageSources.length) % imageSources.length;
+                image.src = imageSources[activeImageIndex];
+            }
+
+            previousButton.addEventListener("click", () => showImage(activeImageIndex - 1));
+            nextButton.addEventListener("click", () => showImage(activeImageIndex + 1));
+            controls.append(previousButton, nextButton);
+            imageGallery.append(controls);
+            showImage(activeImageIndex);
+        }
 
         const caption = document.createElement("figcaption");
         caption.textContent = example.title;
-        figure.append(image, caption);
+        figure.append(imageGallery, caption);
 
         const description = document.createElement("p");
         description.textContent = example.description;

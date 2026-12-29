@@ -20,14 +20,12 @@
                 </button>
             </form>
             <a href="settings.html">Settings</a>
-            <a href="account.html">Log in</a>
+            <a href="account.html">Account</a>
         </div>
         <nav aria-label="Main navigation">
             <a href="index.html#equipment">Equipment</a>
             <a href="builds.html">Build examples</a>
             <a href="blog.html">Blog</a>
-            <a href="request.html" aria-current="page">Request a quote</a>
-            <a href="account.html">Account</a>
             <a href="contact.html">Contact</a>
             <a href="certifications.html">Certifications</a>
         </nav>
@@ -38,53 +36,61 @@
     <main>
         <h1>Request a quote</h1>
         <p>Choose your equipment and specifications. Add anything else you want in the details field and we’ll follow up to discuss your build.</p>
-        <p>Quote requests are stored privately for review. Attach up to five JPG, PNG, WebP, TXT, or Markdown files; each file can be up to 2 MB, with 5 MB total per request.</p>
-        <p>Read our <a href="privacy.html">privacy statement</a> for details about quote information and attachments.</p>
+        <p>Reference files are optional. Quote requests are stored privately for review; see our <a href="privacy.html">privacy statement</a> for details.</p>
 
         <p id="request-status" class="account-status" role="status" aria-live="polite"></p>
 
         <form id="request-form" class="request-form" method="post" enctype="multipart/form-data">
-            <label for="name">Name</label>
-            <input id="name" name="Name" type="text" autocomplete="name" required>
+            <fieldset>
+                <legend>Your contact details</legend>
+                <label for="name">Name</label>
+                <input id="name" name="Name" type="text" autocomplete="name" required>
 
-            <label for="email">Email</label>
-            <input id="email" name="Reply email" type="email" autocomplete="email" required>
+                <label for="email">Email</label>
+                <input id="email" name="Reply email" type="email" autocomplete="email" required>
+            </fieldset>
 
-            <label for="equipment">Equipment type</label>
-            <select id="equipment" name="Equipment type" required>
-                <option value="">Choose one</option>
-                <option value="Powerlifting">Powerlifting</option>
-                <option value="Strongman">Strongman</option>
-                <option value="Custom build">Custom build</option>
-                <option value="General equipment">General equipment</option>
-            </select>
+            <fieldset>
+                <legend>Equipment requirements</legend>
+                <label for="equipment">Equipment type</label>
+                <select id="equipment" name="Equipment type" required>
+                    <option value="">Choose one</option>
+                    <option value="Powerlifting">Powerlifting</option>
+                    <option value="Strongman">Strongman</option>
+                    <option value="Custom build">Custom build</option>
+                    <option value="General equipment">General equipment</option>
+                </select>
 
-            <label for="item">Equipment or machine</label>
-            <input id="item" name="Equipment or machine" type="text" placeholder="For example, grip machine">
+                <label for="item">Equipment or machine</label>
+                <input id="item" name="Equipment or machine" type="text" placeholder="For example, grip machine">
 
-            <label for="dimensions">Dimensions</label>
-            <input id="dimensions" name="Dimensions" type="text" placeholder="Desired height, width, length, or range">
+                <label for="dimensions">Dimensions</label>
+                <input id="dimensions" name="Dimensions" type="text" placeholder="Desired height, width, length, or range">
 
-            <label for="material">Material</label>
-            <input id="material" name="Material" type="text" placeholder="Any preferred material or tubing size">
+                <label for="material">Material</label>
+                <input id="material" name="Material" type="text" placeholder="Any preferred material or tubing size">
 
-            <label for="finish">Finish and color</label>
-            <input id="finish" name="Finish and color" type="text" placeholder="For example, bare steel or powder coat">
+                <label for="finish">Finish and color</label>
+                <input id="finish" name="Finish and color" type="text" placeholder="For example, bare steel or powder coat">
 
-            <label for="features">Attachments or features</label>
-            <input id="features" name="Attachments or features" type="text" placeholder="Handles, pads, adjustment points, or other features">
+                <label for="features">Attachments or features</label>
+                <input id="features" name="Attachments or features" type="text" placeholder="Handles, pads, adjustment points, or other features">
 
-            <label for="quantity">Quantity</label>
-            <input id="quantity" name="Quantity" type="number" min="1" max="100" value="1" required>
+                <label for="quantity">Quantity</label>
+                <input id="quantity" name="Quantity" type="number" min="1" max="100" value="1" required>
 
-            <label for="details">Anything else you want customized?</label>
-            <textarea id="details" name="Build details" rows="6" placeholder="Describe the intended use and any details, preferences, or special requirements." required></textarea>
+                <label for="details">Anything else you want customized?</label>
+                <textarea id="details" name="Build details" rows="6" placeholder="Describe the intended use and any details, preferences, or special requirements." required></textarea>
+            </fieldset>
 
-            <label for="attachments">Attach images or text files (optional)</label>
-            <input id="attachments" name="attachments" type="file" multiple
-                accept=".jpg,.jpeg,.png,.webp,.txt,.md,image/jpeg,image/png,image/webp,text/plain,text/markdown"
-                aria-describedby="attachment-help">
-            <p id="attachment-help">Accepted: JPG, PNG, WebP, TXT, Markdown. Maximum five files, 2 MB each, 5 MB total.</p>
+            <fieldset>
+                <legend>Reference files (optional)</legend>
+                <label for="attachments">Attach images or text files</label>
+                <input id="attachments" name="attachments" type="file" multiple
+                    accept=".jpg,.jpeg,.png,.webp,.txt,.md,image/jpeg,image/png,image/webp,text/plain,text/markdown"
+                    aria-describedby="attachment-help">
+                <p id="attachment-help">JPG, PNG, WebP, TXT, or Markdown. Up to five files, 2 MB each and 5 MB total.</p>
+            </fieldset>
 
             <button class="button" id="submit-quote" type="submit">Send quote request</button>
         </form>

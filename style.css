@@ -53,10 +53,14 @@ header {
 
 nav {
     grid-area: nav;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
 }
 
 nav a {
-    margin-right: 10px;
+    margin: 0;
 }
 
 .brand,
@@ -215,6 +219,76 @@ a.button:visited {
     color: var(--surface-foreground);
 }
 
+.home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    align-items: center;
+    gap: 24px;
+    padding: 24px 0;
+}
+
+.home-intro h1 {
+    margin-top: 0;
+}
+
+.home-feature img {
+    display: block;
+    width: 100%;
+    height: clamp(220px, 28vw, 340px);
+    object-fit: contain;
+    background: var(--viewer-background);
+}
+
+.home-section {
+    margin: 24px 0;
+}
+
+.home-section > h2 {
+    margin-bottom: 12px;
+}
+
+.home-equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.home-equipment-card {
+    padding: 12px 12px 0 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.home-equipment-card h3 {
+    margin-top: 0;
+}
+
+.category-product {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    max-width: 900px;
+    margin: 20px 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.category-product-text {
+    display: block;
+}
+
+.category-product h2 {
+    margin-top: 0;
+}
+
+.category-product-image {
+    display: block;
+    width: 100%;
+    height: clamp(200px, 25vw, 320px);
+    object-fit: contain;
+    background: var(--viewer-background);
+}
+
 .image-grid figcaption {
     margin-top: 8px;
     font-weight: bold;
@@ -318,6 +392,33 @@ a.button:visited {
     margin: 6px 0 12px;
 }
 
+.build-image-gallery {
+    position: relative;
+    width: 100%;
+}
+
+.build-image-controls {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    inset: 0;
+    justify-content: space-between;
+    padding: 0 12px;
+    pointer-events: none;
+}
+
+.build-image-nav {
+    display: inline-grid;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    place-items: center;
+    cursor: pointer;
+    font: bold 28px/1 Arial, sans-serif;
+    pointer-events: auto;
+}
+
 .build-details {
     margin: 16px 0;
 }
@@ -391,5 +492,15 @@ a.button:visited {
 
     .header-tools {
         flex-wrap: wrap;
+    }
+
+    .home-intro,
+    .home-equipment-grid,
+    .category-product {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-intro {
+        gap: 12px;
     }
 }

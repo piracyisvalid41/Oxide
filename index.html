@@ -20,14 +20,12 @@
                 </button>
             </form>
             <a href="settings.html">Settings</a>
-            <a href="account.html">Log in</a>
+            <a href="account.html">Account</a>
         </div>
         <nav aria-label="Main navigation">
             <a href="#equipment">Equipment</a>
             <a href="builds.html">Build examples</a>
             <a href="blog.html">Blog</a>
-            <a href="request.html">Request a quote</a>
-            <a href="account.html">Account</a>
             <a href="contact.html">Contact</a>
             <a href="certifications.html">Certifications</a>
         </nav>
@@ -36,31 +34,38 @@
     <hr>
 
     <main>
-        <section aria-labelledby="quality-title">
-            <h1 id="quality-title">Equipment made for your ultimate specification</h1>
-        </section>
-
-        <hr>
-
-        <section id="equipment" aria-label="Equipment categories">
-            <div class="image-grid">
-                <figure>
-                    <figcaption>Powerlifting equipment</figcaption>
-                    <img src="images/monoliftexample.png" alt="Titus Monolift Competition Rack mock-up render" loading="lazy" decoding="async">
-                    <p><a class="button" href="powerlifting.html">Explore powerlifting</a></p>
-                </figure>
-                <figure>
-                    <figcaption>Strongman equipment</figcaption>
-                    <div class="image-placeholder" role="img" aria-label="Strongman equipment photos coming soon">Photos coming soon</div>
-                    <p><a class="button" href="strongman.html">Explore strongman</a></p>
-                </figure>
-                <figure>
-                    <figcaption>General equipment</figcaption>
-                    <div class="image-placeholder" role="img" aria-label="General equipment photos coming soon">Photos coming soon</div>
-                    <p><a class="button" href="general.html">Explore general equipment</a></p>
-                </figure>
+        <section class="home-intro" aria-labelledby="quality-title">
+            <div>
+                <h1 id="quality-title">Custom strength equipment, built around your training.</h1>
+                <p>Describe the equipment you need, the space it has to fit, and the features that matter to you. We’ll follow up to discuss your build.</p>
+                <a class="button" href="request.html">Request a quote</a>
+            </div>
+            <div class="home-feature">
+                <img src="images/monoliftexample.png" alt="Titus Monolift Competition Rack mock-up render" decoding="async">
             </div>
         </section>
+
+        <section id="equipment" class="home-section" aria-labelledby="equipment-heading">
+            <h2 id="equipment-heading">Choose an equipment category</h2>
+            <div class="home-equipment-grid">
+                <article class="home-equipment-card">
+                    <h3>Powerlifting</h3>
+                    <p>Plan a rack or other powerlifting equipment around your training space and requirements.</p>
+                    <a href="powerlifting.html">Explore powerlifting</a>
+                </article>
+                <article class="home-equipment-card">
+                    <h3>Strongman</h3>
+                    <p>Start with a grip machine or describe another strongman equipment idea.</p>
+                    <a href="strongman.html">Explore strongman</a>
+                </article>
+                <article class="home-equipment-card">
+                    <h3>General equipment</h3>
+                    <p>Request a custom piece that does not fit the powerlifting or strongman categories.</p>
+                    <a href="general.html">Explore general equipment</a>
+                </article>
+            </div>
+        </section>
+
     </main>
 
     <hr>

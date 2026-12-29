@@ -4,6 +4,11 @@ export const buildExamples = [
         description: "Monolift rack with adjustable safety arms.",
         alt: "Monolift competition rack",
         poster: "images/monoliftexample.png",
+        images: [
+            "images/monoliftexample.png",
+            "images/monoliftexample2.png",
+            "images/monoliftexample3.png"
+        ],
         highlights: [
             "Target capacity: 1,800 lb",
             "Adjustable rack height",
